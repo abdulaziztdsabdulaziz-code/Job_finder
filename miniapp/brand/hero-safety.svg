@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320" role="img" aria-label="Platform safety shield">
+<title>Platform safety shield</title>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<path d="M180 32L68 78v84c0 68 48 114 112 132 64-18 112-64 112-132V78L180 32z" fill="rgba(23,190,255,0.16)" stroke="#17BEFF" stroke-width="12" stroke-linejoin="round"/>
+<path d="M138 164l28 28 58-64" fill="none" stroke="#22D3A0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

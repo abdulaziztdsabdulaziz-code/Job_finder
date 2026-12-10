@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Success">
+<title>Success</title>
+<style>
+@keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+.chk{stroke-dasharray:120;animation:draw .6s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<circle cx="160" cy="160" r="112" fill="rgba(34,211,160,0.18)" stroke="#22D3A0" stroke-width="14"/>
+<path class="chk" d="M110 164l34 34 68-74" fill="none" stroke="#22D3A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

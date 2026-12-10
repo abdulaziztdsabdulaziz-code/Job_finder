@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobFinder Admin Panel v4</title>
+<link rel="stylesheet" href="/app/css/tokens.css">
+<link rel="stylesheet" href="/app/css/animations.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--jf-bg);color:var(--jf-text);font:14px/1.45 var(--jf-font);padding:20px 16px}
+  main{max-width:1080px;margin:0 auto;display:grid;gap:16px}
+  .card{background:var(--jf-glass-bg);border:1px solid var(--jf-glass-border);border-radius:var(--jf-radius-md);padding:16px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--jf-cyan-400);color:#021A6E;font-weight:700;cursor:pointer}
+  .btn.alt{background:var(--jf-surface);color:var(--jf-text)}
+  .btn.danger{background:var(--jf-danger);color:#fff}
+  .input{min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--jf-glass-border);background:var(--jf-surface);color:var(--jf-text)}
+  .hidden{display:none!important}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--jf-glass-border)}
+  .blur-pii{filter:blur(5px);transition:filter .2s}.blur-pii.open{filter:none}
+</style>
+</head>
+<body>
+<main>
+  <header class="row" style="justify-content:space-between">
+    <div class="row"><img src="/app/brand/logo-square.static.svg" alt="" width="40" height="40"><h1 style="margin:0;font-size:20px">JobFinder Admin v4</h1></div>
+    <button class="btn alt hidden" id="btn-logout">Выйти</button>
+  </header>
+
+  <section id="auth-box" class="card" data-jf-critical>
+    <h2>Вход администратора (Telegram + обязательная 2FA TOTP)</h2>
+    <p class="dim">Откройте /admin/ из Telegram WebApp или вставьте initData для входа.</p>
+    <div class="row">
+      <input class="input" id="admin-init-data" placeholder="Telegram initData (авто в WebApp)" style="min-width:260px;flex:1">
+      <button class="btn" id="btn-tg-auth">Шаг 1: Проверить Telegram</button>
+    </div>
+    <div id="totp-setup" class="hidden" style="margin-top:12px">
+      <p>Первичная настройка 2FA. Добавь секрет в Google Authenticator / 1Password:</p>
+      <code id="totp-secret"></code>
+    </div>
+    <div id="totp-step" class="row hidden" style="margin-top:12px">
+      <input class="input" id="totp-code" placeholder="6-значный код 2FA" maxlength="6">
+      <button class="btn" id="btn-verify-2fa">Шаг 2: Войти с 2FA</button>
+    </div>
+    <p id="auth-msg" style="color:var(--jf-warning)"></p>
+  </section>
+
+  <section id="admin-app" class="hidden">
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn alt" data-view="queue">Очередь запросов</button>
+      <button class="btn alt" data-view="reports">Жалобы и Safety</button>
+      <button class="btn alt" data-view="users">Пользователи</button>
+      <button class="btn alt" data-view="flags">Флаги и Kill Switch</button>
+      <button class="btn alt" data-view="audit">Аудит и Аналитика</button>
+    </div>
+    <div id="panel-content" class="card"></div>
+  </section>
+</main>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

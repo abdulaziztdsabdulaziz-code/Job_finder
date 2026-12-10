@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="JobFinder Splash">
+<title>JobFinder Splash</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A63FF"/><stop offset=".55" stop-color="#0238B4"/><stop offset="1" stop-color="#020F4A"/></linearGradient>
+<linearGradient id="cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BE3FF"/><stop offset="1" stop-color="#17BEFF"/></linearGradient>
+</defs>
+<style>
+text{font-family:'Manrope','Inter','Segoe UI',sans-serif}
+@keyframes draw{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes blink{0%,100%{opacity:.3;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.draw{stroke-dasharray:520;animation:draw .9s ease-out both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.34,1.56,.64,1) .25s both}
+.sp1{transform-box:fill-box;transform-origin:center;animation:blink 1.6s ease-in-out infinite}
+.sp2{transform-box:fill-box;transform-origin:center;animation:blink 1.6s ease-in-out .35s infinite}
+.sp3{transform-box:fill-box;transform-origin:center;animation:blink 1.6s ease-in-out .7s infinite}
+.up{animation:up .55s ease-out .35s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="640" height="640" rx="128" fill="url(#bg)"/>
+<circle class="draw" cx="290" cy="260" r="98" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
+<line class="draw" x1="362" y1="332" x2="430" y2="400" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round"/>
+<g class="pop">
+  <rect x="248" y="232" width="84" height="62" rx="14" fill="url(#cy)"/>
+  <path d="M274 232v-12a10 10 0 0 1 10-10h12a10 10 0 0 1 10 10v12" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+</g>
+<path class="sp1" d="M430 155l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#6BE3FF"/>
+<path class="sp2" d="M472 208l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#17BEFF"/>
+<path class="sp3" d="M405 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFFFFF"/>
+<text class="up" x="320" y="505" text-anchor="middle" font-size="68" font-weight="800" fill="#FFFFFF">Job<tspan fill="#17BEFF">Finder</tspan></text>
+</svg>

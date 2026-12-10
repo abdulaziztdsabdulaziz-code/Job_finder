@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Grow portfolio and skills">
+<title>Grow portfolio and skills</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A63FF"/><stop offset="1" stop-color="#021A6E"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="640" height="420" rx="36" fill="url(#bg)"/>
+<rect x="120" y="240" width="76" height="110" rx="16" fill="rgba(255,255,255,0.22)"/>
+<rect x="224" y="190" width="76" height="160" rx="16" fill="#17BEFF"/>
+<rect x="328" y="140" width="76" height="210" rx="16" fill="#6BE3FF"/>
+<rect x="432" y="88" width="76" height="262" rx="16" fill="#22D3A0"/>
+<path d="M470 50l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FFFFFF"/>
+</svg>

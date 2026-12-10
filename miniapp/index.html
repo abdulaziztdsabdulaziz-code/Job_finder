@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>JobFinder</title>
+<link rel="icon" type="image/svg+xml" href="brand/logo-square.static.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/animations.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--jf-bg);color:var(--jf-text);font:15px/1.45 var(--jf-font);padding:calc(var(--jf-safe-top) + 12px) 14px calc(var(--jf-safe-bottom) + 84px)}
+  main{max-width:560px;margin:0 auto;display:grid;gap:14px}
+  h1{font-size:20px;margin:0} h2{font-size:15px;margin:0 0 8px;font-weight:700} h3{font-size:14px;margin:0 0 6px}
+  .head{display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .head-left{display:flex;gap:10px;align-items:center}
+  .head img{width:46px;height:46px;border-radius:14px}
+  .dim{color:var(--jf-text-dim);font-size:13px}
+  .card{background:var(--jf-glass-bg);border:1px solid var(--jf-glass-border);border-radius:var(--jf-radius-lg);padding:15px}
+  .btn{min-height:44px;padding:0 18px;border:0;border-radius:var(--jf-radius-pill);background:var(--jf-cyan-400);color:#021A6E;font:700 14px var(--jf-font);display:inline-flex;gap:6px;align-items:center;justify-content:center;cursor:pointer}
+  .btn.alt{background:var(--jf-surface);color:var(--jf-text)}
+  .btn.danger{background:var(--jf-danger);color:#fff}
+  .btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .list{display:grid;gap:10px}
+  .item{padding:14px;border-radius:var(--jf-radius-md);background:var(--jf-surface);border:1px solid var(--jf-glass-border)}
+  .chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(23,190,255,.15);color:var(--jf-cyan-300);font-size:12px;font-weight:700}
+  .chip.ok{background:rgba(34,211,160,.15);color:var(--jf-success)}
+  .chip.warn{background:rgba(255,176,32,.15);color:var(--jf-warning)}
+  .input,.textarea,.select{width:100%;min-height:44px;padding:10px 12px;border-radius:14px;border:1px solid var(--jf-glass-border);background:var(--jf-surface);color:var(--jf-text);font:14px var(--jf-font)}
+  .textarea{min-height:84px;resize:vertical}
+  .tabs{border-radius:var(--jf-radius-pill);background:var(--jf-skel-a);padding:3px}
+  .tab{min-height:44px;border:0;background:none;color:var(--jf-text);font:700 13px var(--jf-font);position:relative;z-index:1;cursor:pointer}
+  .tab[aria-selected="true"]{color:var(--jf-cyan-300)}
+  .hidden{display:none!important}
+  .sheet-wrap{position:fixed;inset:0;display:none;align-items:flex-end;z-index:30}
+  .sheet-wrap.on{display:flex}
+  .backdrop{position:absolute;inset:0;background:rgba(0,10,40,.65)}
+  .sheet{position:relative;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;margin:0 auto;padding:18px 16px calc(var(--jf-safe-bottom) + 20px);background:var(--jf-bg);border-radius:var(--jf-radius-lg) var(--jf-radius-lg) 0 0;border:1px solid var(--jf-glass-border)}
+  .warn-box{padding:10px 12px;border-radius:14px;border-left:4px solid var(--jf-warning);background:rgba(255,176,32,.08);font-size:13px}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;padding:8px 14px calc(var(--jf-safe-bottom) + 8px);background:var(--jf-bg);border-top:1px solid var(--jf-glass-border);z-index:20}
+  .bottom-nav>div{max-width:560px;margin:0 auto}
+  .msg-bubble{padding:10px 12px;border-radius:14px;background:var(--jf-surface);font-size:14px}
+  .msg-bubble.sys{border-left:3px solid var(--jf-cyan-400);font-size:12px;color:var(--jf-text-dim)}
+</style>
+</head>
+<body>
+<main>
+  <header class="head jf-fade-up">
+    <div class="head-left">
+      <img src="brand/logo-square.static.svg" alt="JobFinder" width="46" height="46">
+      <div><h1>JobFinder</h1><div class="dim" id="who">Загрузка…</div></div>
+    </div>
+    <div class="row">
+      <button class="btn sm alt jf-press" id="btn-lang">RU</button>
+      <button class="btn sm jf-press" id="btn-new-req">+ Запрос</button>
+    </div>
+  </header>
+
+  <div id="offline-banner" class="warn-box hidden" data-jf-critical>Нет сети — черновики сохраняются локально.</div>
+
+  <!-- Onboarding banner if first run -->
+  <section id="onboarding-card" class="card jf-fade-up hidden">
+    <img src="brand/hero-find-job.static.svg" alt="Onboarding" style="width:100%;border-radius:16px;margin-bottom:10px">
+    <h2 id="onb-title">Добро пожаловать в JobFinder!</h2>
+    <p class="dim" id="onb-desc">Выбери до 3 направлений, чтобы лента сразу показывала подходящие запросы.</p>
+    <div class="row" id="onb-cats" style="margin-bottom:10px"></div>
+    <button class="btn jf-press" id="onb-save">Начать</button>
+  </section>
+
+  <!-- TAB 1: Requests Board -->
+  <section id="view-board" class="list">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <input class="input" id="search-input" placeholder="Поиск: дизайн, dizayn, бот, перевод…" aria-label="Поиск запросов">
+      </div>
+      <div class="row" id="cat-filters"></div>
+    </div>
+    <div id="board-list" class="list jf-stagger"></div>
+  </section>
+
+  <!-- TAB 2: Deals & Safe Chat -->
+  <section id="view-deals" class="list hidden">
+    <div id="deals-list" class="list"></div>
+  </section>
+
+  <!-- TAB 3: Earn Path, Quests, Academy, Offer Scanner -->
+  <section id="view-learn" class="list hidden">
+    <div class="card">
+      <h2 id="lbl-earn-path">Карта пути (5 шагов)</h2>
+      <div class="jf-bar" style="margin:8px 0"><i id="earn-bar" style="--p:0.2"></i></div>
+      <div class="row" id="earn-steps"></div>
+    </div>
+
+    <div class="card" data-jf-critical>
+      <h2 id="lbl-scanner">Проверь предложение (Offer Scanner)</h2>
+      <textarea class="textarea" id="scanner-input" placeholder="Вставь подозрительный текст или ссылку…"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn jf-press" id="btn-scan">Проверить текст</button>
+      </div>
+      <div id="scanner-result" class="dim" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="lbl-quests">Первый результат за 7 дней</h2>
+      <div id="quests-list" class="list"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="lbl-academy">JobFinder Academy</h2>
+      <div id="academy-list" class="list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Profile & Settings -->
+  <section id="view-profile" class="list hidden">
+    <div class="card">
+      <h2 id="prof-name">Профиль</h2>
+      <div class="row" style="margin-bottom:10px">
+        <span class="chip" id="prof-xp">0 XP</span>
+        <span class="chip ok" id="prof-trust">L0</span>
+      </div>
+      <label class="dim" for="prof-skills">Навыки (через запятую)</label>
+      <input class="input" id="prof-skills" placeholder="design, python, video">
+      <label class="dim" for="prof-bio" style="display:block;margin-top:8px">О себе / учебный кейс</label>
+      <textarea class="textarea" id="prof-bio"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn jf-press" id="btn-save-profile">Сохранить профиль</button>
+        <button class="btn alt jf-press" id="btn-study-pause">Пауза (учёба/отдых)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="lbl-motion">Режим анимаций</h2>
+      <div class="row">
+        <button class="btn sm alt jf-press" data-m="auto">Авто</button>
+        <button class="btn sm alt jf-press" data-m="full">Полный</button>
+        <button class="btn sm alt jf-press" data-m="lite">Лёгкий</button>
+        <button class="btn sm alt jf-press" data-m="off">Выкл</button>
+      </div>
+      <p class="dim" id="mode-info" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h2 id="lbl-guardian">Родитель / опекун и данные</h2>
+      <div class="row">
+        <button class="btn sm alt jf-press" id="btn-guard-code">Создать код опекуна</button>
+        <button class="btn sm alt jf-press" id="btn-export-data">Экспорт JSON</button>
+        <button class="btn sm danger jf-press" id="btn-delete-me">Удалить профиль</button>
+      </div>
+      <p class="dim" id="prof-action-msg" style="margin:8px 0 0"></p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Основная навигация">
+  <div class="jf-tabs tabs" id="tabs" style="--n:4;--i:0" role="tablist">
+    <span class="jf-tabs-pill"></span>
+    <button class="tab" role="tab" data-tab="board" aria-selected="true">Запросы</button>
+    <button class="tab" role="tab" data-tab="deals" aria-selected="false">Сделки</button>
+    <button class="tab" role="tab" data-tab="learn" aria-selected="false">Квесты</button>
+    <button class="tab" role="tab" data-tab="profile" aria-selected="false">Профиль</button>
+  </div>
+</nav>
+
+<!-- Bottom sheet for Request Detail / Create Request / Deal Chat -->
+<div class="sheet-wrap" id="sheet-wrap" role="dialog" aria-modal="true">
+  <div class="backdrop jf-backdrop" id="backdrop"></div>
+  <div class="sheet jf-sheet" id="sheet">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 id="sheet-title" style="margin:0">Детали</h2>
+      <button class="btn sm alt jf-press" id="close-sheet">✕</button>
+    </div>
+    <div id="sheet-body" class="list"></div>
+  </div>
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
