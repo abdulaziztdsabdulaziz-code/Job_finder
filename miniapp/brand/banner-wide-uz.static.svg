@@ -1,20 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="JobFinder Uzbekistan Banner">
-<title>JobFinder — Ish top. Karyerangni boshla.</title>
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A63FF"/><stop offset=".55" stop-color="#0238B4"/><stop offset="1" stop-color="#020F4A"/></linearGradient>
-</defs>
-<style>text{font-family:'Manrope','Inter','Segoe UI',sans-serif}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<rect width="1200" height="630" rx="36" fill="url(#bg)"/>
-<circle cx="210" cy="285" r="76" fill="none" stroke="#FFFFFF" stroke-width="20"/>
-<line x1="266" y1="341" x2="316" y2="391" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
-<rect x="176" y="262" width="68" height="50" rx="10" fill="#17BEFF"/>
-<text x="390" y="210" font-size="64" font-weight="800" fill="#FFFFFF">Job<tspan fill="#17BEFF">Finder</tspan></text>
-<text x="390" y="290" font-size="44" font-weight="700" fill="#FFFFFF">Ish top. Karyerangni boshla.</text>
-<text x="390" y="348" font-size="26" fill="#A9BCE8">Telegramda mikro-vazifalar va soʻrovlar taxtasi</text>
-<rect x="390" y="396" width="150" height="48" rx="24" fill="rgba(255,255,255,0.16)"/>
-<text x="465" y="427" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Tez</text>
-<rect x="556" y="396" width="175" height="48" rx="24" fill="rgba(255,255,255,0.16)"/>
-<text x="643" y="427" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Ishonchli</text>
-<rect x="747" y="396" width="185" height="48" rx="24" fill="rgba(255,255,255,0.16)"/>
-<text x="839" y="427" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Istiqbolli</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="JobFinder — Ish top. Karyerangni boshla.">
+  <title>JobFinder — Ish top. Karyerangni boshla.</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020F4A"/>
+      <stop offset="0.58" stop-color="#021A6E"/>
+      <stop offset="1" stop-color="#0238B4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.24" r="0.62">
+      <stop offset="0" stop-color="#17BEFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#17BEFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="cy" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#17BEFF"/>
+      <stop offset="1" stop-color="#6BE3FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <path d="M840 176 L944 134 L1056 196 L1164 130" fill="none" stroke="url(#cy)" stroke-width="2.5" stroke-opacity="0.55" stroke-linecap="round"/>
+  <circle cx="840" cy="176" r="6" fill="#22D3A0"/>
+  <circle cx="944" cy="134" r="6" fill="#22D3A0"/>
+  <circle cx="1056" cy="196" r="8" fill="#17BEFF" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="1164" cy="130" r="6" fill="#6BE3FF" opacity="0.35"/>
+
+  <g transform="translate(88,108)">
+    <rect width="68" height="68" rx="18" fill="#0A56F0" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="16" fill="#021A6E" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="43" y1="43" x2="54" y2="54" stroke="#6BE3FF" stroke-width="5" stroke-linecap="round"/>
+    <text x="88" y="38" font-family="Manrope,Inter,system-ui,sans-serif" font-size="36" font-weight="800" fill="#FFFFFF" letter-spacing="-0.8">Job<tspan fill="#17BEFF">Finder</tspan></text>
+    <text x="88" y="64" font-family="Manrope,Inter,system-ui,sans-serif" font-size="16" font-weight="600" fill="#CFE0FF">18+ yopiq beta · Telegramdagi buyurtmalar birjasi</text>
+  </g>
+
+  <text x="88" y="300" font-family="Manrope,Inter,system-ui,sans-serif" font-size="60" font-weight="800" fill="#FFFFFF" letter-spacing="-1.2">Ish top.</text>
+  <text x="88" y="372" font-family="Manrope,Inter,system-ui,sans-serif" font-size="60" font-weight="800" fill="url(#cy)" letter-spacing="-1.2">Karyerangni boshla.</text>
+
+  <text x="88" y="434" font-family="Manrope,Inter,system-ui,sans-serif" font-size="24" font-weight="500" fill="#CFE0FF">Telegramda moderatsiyadan oʻtgan buyurtmalar</text>
+  <text x="88" y="468" font-family="Manrope,Inter,system-ui,sans-serif" font-size="24" font-weight="500" fill="#CFE0FF">va har bir bosqichi qayd etiladigan kelishuvlar.</text>
+
+  <g transform="translate(88,530)" font-family="Manrope,Inter,system-ui,sans-serif">
+    <rect width="150" height="58" rx="29" fill="url(#glass)" stroke="rgba(255,255,255,0.28)"/>
+    <circle cx="30" cy="29" r="7" fill="#17BEFF"/>
+    <text x="50" y="36" font-size="20" font-weight="700" fill="#FFFFFF">Tez</text>
+
+    <g transform="translate(168,0)">
+      <rect width="190" height="58" rx="29" fill="url(#glass)" stroke="rgba(255,255,255,0.28)"/>
+      <circle cx="30" cy="29" r="7" fill="#22D3A0"/>
+      <text x="50" y="36" font-size="20" font-weight="700" fill="#FFFFFF">Ishonchli</text>
+    </g>
+
+    <g transform="translate(376,0)">
+      <rect width="206" height="58" rx="29" fill="url(#glass)" stroke="rgba(255,255,255,0.28)"/>
+      <circle cx="30" cy="29" r="7" fill="#6BE3FF"/>
+      <text x="50" y="36" font-size="20" font-weight="700" fill="#FFFFFF">Istiqbolli</text>
+    </g>
+  </g>
+
+  <g transform="translate(822,232)" font-family="Manrope,Inter,system-ui,sans-serif">
+    <rect width="370" height="360" rx="28" fill="url(#glass)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+    <text x="28" y="48" font-size="14" font-weight="700" fill="#6BE3FF" letter-spacing="0.4">TAKLIF TEKSHIRUVI VA KELISHUV</text>
+    <text x="28" y="88" font-size="22" font-weight="800" fill="#FFFFFF">Klinika uchun Telegram-bot</text>
+    <text x="28" y="116" font-size="16" font-weight="500" fill="#CFE0FF">Namuna · Nashrdan oldin moderatsiya</text>
+
+    <line x1="28" y1="142" x2="342" y2="142" stroke="rgba(255,255,255,0.18)"/>
+
+    <text x="28" y="182" font-size="14" font-weight="600" fill="#CFE0FF">Budjet moʻljali</text>
+    <text x="28" y="218" font-size="30" font-weight="800" fill="#FFFFFF">2 400 000 UZS</text>
+
+    <g transform="translate(28,248)">
+      <rect width="314" height="42" rx="14" fill="rgba(2,15,74,0.55)" stroke="rgba(255,255,255,0.18)"/>
+      <circle cx="22" cy="21" r="6" fill="#22D3A0"/>
+      <text x="40" y="27" font-size="15" font-weight="600" fill="#F4F8FF">Muloqot faqat platforma ichida</text>
+    </g>
+    <g transform="translate(28,300)">
+      <rect width="314" height="42" rx="14" fill="rgba(2,15,74,0.55)" stroke="rgba(255,255,255,0.18)"/>
+      <circle cx="22" cy="21" r="6" fill="#17BEFF"/>
+      <text x="40" y="27" font-size="15" font-weight="600" fill="#F4F8FF">Qabul bosqichlari qayd etiladi</text>
+    </g>
+  </g>
 </svg>

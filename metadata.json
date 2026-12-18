@@ -1,0 +1,5 @@
+{
+  "name": "JobFinder",
+  "description": "Микрофриланс-биржа и Доска запросов в Telegram (Mini App, Web Admin и Landing).",
+  "requestFramePermissions": []
+}

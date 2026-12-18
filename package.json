@@ -1,0 +1,27 @@
+{
+  "name": "jobfinder",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "tsc --noEmit",
+    "start": "tsx server.ts",
+    "lint": "tsc --noEmit",
+    "audit": "node scripts/audit_ui_actions.mjs",
+    "test": "tsx --test tests/verify.ts",
+    "verify": "npm run lint && npm run audit && npm test"
+  },
+  "dependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

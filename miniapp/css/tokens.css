@@ -1,44 +1,109 @@
-/* JobFinder design tokens v2. Источник истины для цветов, радиусов, движения.
-   Тёмная тема по умолчанию; data-theme="light" выставляет js/motion.js из Telegram.WebApp.colorScheme. */
+/* JobFinder Design System Tokens (TG-REDESIGN)
+   Site-unified dark gradient (#020F4A -> #021A6E), primary blue (#0A56F0 / #0A63FF),
+   cyan accent (#17BEFF / #6BE3FF), glass surfaces (white 16%->5% + 28% border),
+   status colors (#22D3A0 / #FFB020 / #FF5C7A), and light theme parity. */
 :root{
-  --jf-blue-950:#020F4A; --jf-blue-900:#021A6E; --jf-blue-800:#0238B4;
-  --jf-blue-600:#0A56F0; --jf-blue-500:#0A63FF;
-  --jf-cyan-400:#17BEFF; --jf-cyan-300:#6BE3FF;
-  --jf-success:#22D3A0; --jf-warning:#FFB020; --jf-danger:#FF5C7A;
+  /* Brand Palette */
+  --jf-blue-950:#020F4A;
+  --jf-blue-900:#021A6E;
+  --jf-blue-800:#0238B4;
+  --jf-blue-600:#0A56F0;
+  --jf-blue-500:#0A63FF;
+  --jf-cyan-400:#17BEFF;
+  --jf-cyan-300:#6BE3FF;
 
-  --jf-radius-sm:12px; --jf-radius-md:20px; --jf-radius-lg:28px; --jf-radius-pill:999px;
+  /* Semantic Accents & Statuses (always paired with icon + text) */
+  --jf-accent:#17BEFF;
+  --jf-accent-strong:#0A63FF;
+  --jf-accent-ink:#020F4A;
+  --jf-accent-tint:rgba(23,190,255,.15);
 
-  --jf-dur-fast:120ms; --jf-dur-base:240ms; --jf-dur-slow:480ms; --jf-dur-hero:900ms;
-  --jf-ease-out:cubic-bezier(.22,1,.36,1);
-  --jf-ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --jf-success:#22D3A0;
+  --jf-success-tint:rgba(34,211,160,.15);
+  --jf-warning:#FFB020;
+  --jf-warning-tint:rgba(255,176,32,.16);
+  --jf-danger:#FF5C7A;
+  --jf-danger-tint:rgba(255,92,122,.16);
 
-  --jf-font:'Manrope','Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  /* Radii & Motion */
+  --jf-radius-sm:12px;
+  --jf-radius-md:20px;
+  --jf-radius-lg:24px;
+  --jf-radius-xl:28px;
+  --jf-radius-pill:999px;
 
-  /* тема (тёмная по умолчанию) */
-  --jf-bg:var(--tg-theme-bg-color,#020F4A);
-  --jf-text:var(--tg-theme-text-color,#F4F8FF);
-  --jf-text-dim:var(--tg-theme-hint-color,#A9BCE8);
-  --jf-surface:rgba(255,255,255,.10);
-  --jf-glass-bg:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  --jf-dur-fast:140ms;
+  --jf-dur-base:240ms;
+  --jf-dur-slow:480ms;
+  --jf-dur-hero:900ms;
+  --jf-ease-out:cubic-bezier(.16,1,.3,1);
+  --jf-ease-spring:cubic-bezier(.22,1,.36,1);
+
+  /* Typography (local fallback stack, zero external CDN) */
+  --jf-font:'Manrope','Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --jf-mono:'JetBrains Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* Dark Theme Canvas (Default) */
+  --jf-bg:#020F4A;
+  --jf-bg-gradient:linear-gradient(165deg,#020F4A 0%,#021A6E 58%,#02268A 100%);
+  --jf-card-bg:linear-gradient(145deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 100%);
+  --jf-card-solid:rgba(4,28,112,.92);
+  --jf-surface:rgba(2,56,180,.38);
+  --jf-surface-hover:rgba(2,56,180,.56);
+  --jf-sheet-bg:#041A66;
+  --jf-nav-bg:rgba(2,18,78,.86);
+
+  --jf-text:#F4F8FF;
+  --jf-text-dim:#CFE0FF;
+  --jf-text-muted:#9CB8EB;
+
+  --jf-glass-bg:rgba(255,255,255,.08);
   --jf-glass-border:rgba(255,255,255,.28);
-  --jf-skel-a:rgba(255,255,255,.08);
-  --jf-skel-b:rgba(255,255,255,.20);
-  --jf-glow:rgba(107,227,255,.85);
-  --jf-shadow:0 14px 34px rgba(0,10,60,.45);
+  --jf-border-strong:rgba(107,227,255,.48);
+  --jf-skel-a:rgba(255,255,255,.09);
+  --jf-skel-b:rgba(107,227,255,.22);
+  --jf-glow:rgba(23,190,255,.55);
+  --jf-shadow:0 14px 36px rgba(1,8,42,.52);
 
-  /* безопасные зоны: вырез экрана + шапка Telegram (поддерживается не во всех клиентах) */
+  /* Safe Areas & Telegram Viewport */
   --jf-safe-top:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
   --jf-safe-bottom:calc(env(safe-area-inset-bottom,0px) + var(--tg-safe-area-inset-bottom,0px));
+  --tg-viewport-stable-height:100vh;
 }
+
 :root[data-theme="light"]{
-  --jf-bg:var(--tg-theme-bg-color,#F3F7FF);
-  --jf-text:var(--tg-theme-text-color,#0B1B4D);
-  --jf-text-dim:var(--tg-theme-hint-color,#5A6B99);
-  --jf-surface:rgba(2,15,74,.06);
-  --jf-glass-bg:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.70));
+  --jf-bg:#F2F6FF;
+  --jf-bg-gradient:linear-gradient(165deg,#F4F8FF 0%,#E8F0FF 60%,#DDE9FF 100%);
+  --jf-card-bg:linear-gradient(145deg,rgba(255,255,255,.94) 0%,rgba(244,248,255,.84) 100%);
+  --jf-card-solid:rgba(255,255,255,.96);
+  --jf-surface:rgba(10,86,240,.06);
+  --jf-surface-hover:rgba(10,86,240,.12);
+  --jf-sheet-bg:#FFFFFF;
+  --jf-nav-bg:rgba(255,255,255,.92);
+
+  --jf-text:#020F4A;
+  --jf-text-dim:#253C78;
+  --jf-text-muted:#475D94;
+
+  --jf-accent:#0A56F0;
+  --jf-accent-strong:#0238B4;
+  --jf-accent-ink:#FFFFFF;
+  --jf-cyan-400:#0A63FF;
+  --jf-cyan-300:#17BEFF;
+  --jf-accent-tint:rgba(10,86,240,.1);
+
+  --jf-success:#059669;
+  --jf-success-tint:rgba(5,150,105,.11);
+  --jf-warning:#B45309;
+  --jf-warning-tint:rgba(245,158,11,.15);
+  --jf-danger:#BE123C;
+  --jf-danger-tint:rgba(225,29,72,.11);
+
+  --jf-glass-bg:rgba(255,255,255,.85);
   --jf-glass-border:rgba(2,56,180,.18);
-  --jf-skel-a:rgba(2,15,74,.07);
-  --jf-skel-b:rgba(2,15,74,.14);
-  --jf-glow:rgba(10,99,255,.65);
-  --jf-shadow:0 14px 34px rgba(2,56,180,.18);
+  --jf-border-strong:rgba(10,86,240,.38);
+  --jf-skel-a:rgba(2,56,180,.07);
+  --jf-skel-b:rgba(10,99,255,.15);
+  --jf-glow:rgba(10,99,255,.32);
+  --jf-shadow:0 10px 28px rgba(2,15,74,.09);
 }

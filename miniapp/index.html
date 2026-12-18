@@ -4,173 +4,546 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>JobFinder</title>
+<title>JobFinder — Найди работу. Начни карьеру.</title>
 <link rel="icon" type="image/svg+xml" href="brand/logo-square.static.svg">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/animations.css">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--jf-bg);color:var(--jf-text);font:15px/1.45 var(--jf-font);padding:calc(var(--jf-safe-top) + 12px) 14px calc(var(--jf-safe-bottom) + 84px)}
-  main{max-width:560px;margin:0 auto;display:grid;gap:14px}
-  h1{font-size:20px;margin:0} h2{font-size:15px;margin:0 0 8px;font-weight:700} h3{font-size:14px;margin:0 0 6px}
-  .head{display:flex;gap:12px;align-items:center;justify-content:space-between}
-  .head-left{display:flex;gap:10px;align-items:center}
-  .head img{width:46px;height:46px;border-radius:14px}
-  .dim{color:var(--jf-text-dim);font-size:13px}
-  .card{background:var(--jf-glass-bg);border:1px solid var(--jf-glass-border);border-radius:var(--jf-radius-lg);padding:15px}
-  .btn{min-height:44px;padding:0 18px;border:0;border-radius:var(--jf-radius-pill);background:var(--jf-cyan-400);color:#021A6E;font:700 14px var(--jf-font);display:inline-flex;gap:6px;align-items:center;justify-content:center;cursor:pointer}
-  .btn.alt{background:var(--jf-surface);color:var(--jf-text)}
-  .btn.danger{background:var(--jf-danger);color:#fff}
-  .btn.sm{min-height:36px;padding:0 12px;font-size:13px}
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .list{display:grid;gap:10px}
-  .item{padding:14px;border-radius:var(--jf-radius-md);background:var(--jf-surface);border:1px solid var(--jf-glass-border)}
-  .chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(23,190,255,.15);color:var(--jf-cyan-300);font-size:12px;font-weight:700}
-  .chip.ok{background:rgba(34,211,160,.15);color:var(--jf-success)}
-  .chip.warn{background:rgba(255,176,32,.15);color:var(--jf-warning)}
-  .input,.textarea,.select{width:100%;min-height:44px;padding:10px 12px;border-radius:14px;border:1px solid var(--jf-glass-border);background:var(--jf-surface);color:var(--jf-text);font:14px var(--jf-font)}
-  .textarea{min-height:84px;resize:vertical}
-  .tabs{border-radius:var(--jf-radius-pill);background:var(--jf-skel-a);padding:3px}
-  .tab{min-height:44px;border:0;background:none;color:var(--jf-text);font:700 13px var(--jf-font);position:relative;z-index:1;cursor:pointer}
-  .tab[aria-selected="true"]{color:var(--jf-cyan-300)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{min-height:100%;background:var(--jf-bg)}
+  body{
+    margin:0;min-height:var(--tg-viewport-stable-height,100vh);
+    background:var(--jf-bg-gradient);background-attachment:fixed;
+    color:var(--jf-text);font:15px/1.45 var(--jf-font);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding:calc(var(--jf-safe-top) + 12px) 16px calc(var(--jf-safe-bottom) + 88px);
+  }
+  /* Soft radial cyan glow (14%) + lightweight static CSS stars */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(620px 380px at 85% 6%,rgba(23,190,255,.16),transparent 70%),
+               radial-gradient(500px 360px at 10% 82%,rgba(10,99,255,.18),transparent 72%);
+  }
+  .jf-stars{
+    position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 14%,#6BE3FF 99%,transparent),
+      radial-gradient(1.5px 1.5px at 34% 8%,#FFFFFF 99%,transparent),
+      radial-gradient(2px 2px at 58% 18%,#6BE3FF 99%,transparent),
+      radial-gradient(1.5px 1.5px at 82% 11%,#FFFFFF 99%,transparent),
+      radial-gradient(1.5px 1.5px at 22% 42%,#FFFFFF 99%,transparent),
+      radial-gradient(2px 2px at 74% 38%,#6BE3FF 99%,transparent),
+      radial-gradient(1.5px 1.5px at 91% 52%,#FFFFFF 99%,transparent),
+      radial-gradient(1.5px 1.5px at 16% 74%,#6BE3FF 99%,transparent),
+      radial-gradient(1.5px 1.5px at 47% 68%,#FFFFFF 99%,transparent),
+      radial-gradient(2px 2px at 85% 84%,#6BE3FF 99%,transparent);
+  }
+  :root[data-theme="light"] .jf-stars{opacity:.18}
+  main{position:relative;z-index:1;max-width:980px;margin:0 auto;display:grid;gap:14px}
+
+  h1{font-size:24px;font-weight:800;letter-spacing:-.025em;margin:0;line-height:1.2;text-wrap:balance}
+  h2{font-size:17px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px;line-height:1.3}
+  h3{font-size:16px;font-weight:700;margin:0 0 6px;line-height:1.3}
+  p{margin:0}
+  .num{font-variant-numeric:tabular-nums}
+  .dim{color:var(--jf-text-dim);font-size:13px;line-height:1.45}
+  .muted{color:var(--jf-text-muted);font-size:12px;line-height:1.4}
   .hidden{display:none!important}
+  .wordmark{font-size:20px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .wordmark .finder{color:var(--jf-cyan-400)}
+
+  /* Top Bar (<= 15% sticky height, clean 3-zone) */
+  .head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:4px 0 10px;border-bottom:1px solid var(--jf-glass-border)}
+  .head-left{display:flex;gap:10px;align-items:center;min-width:0}
+  .head-logo{width:38px;height:38px;border-radius:12px;flex-shrink:0;display:block;border:1px solid var(--jf-glass-border)}
+  .head-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+  /* Buttons (pill radius, min 44x44 touch target) */
+  .btn{
+    min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:var(--jf-radius-pill);
+    background:var(--jf-accent);color:var(--jf-accent-ink);font:700 14px var(--jf-font);
+    display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;
+    white-space:nowrap;flex-shrink:0;text-decoration:none;
+    transition:transform var(--jf-dur-fast) var(--jf-ease-out),background-color .16s,border-color .16s;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn:focus-visible{outline:2px solid var(--jf-cyan-300);outline-offset:2px}
+  .btn.primary-blue{background:var(--jf-blue-500);color:#FFFFFF}
+  .btn.alt{background:var(--jf-glass-bg);color:var(--jf-text);border-color:var(--jf-glass-border)}
+  .btn.alt:hover{background:var(--jf-surface-hover)}
+  .btn.ghost{background:transparent;color:var(--jf-text-dim);border-color:var(--jf-glass-border)}
+  .btn.ghost:hover{color:var(--jf-text);background:var(--jf-glass-bg)}
+  .btn.danger{background:var(--jf-danger-tint);color:var(--jf-danger);border-color:rgba(255,92,122,.36)}
+  .btn.sm{min-height:44px;padding:0 14px;font-size:13px}
+  .btn.icon-btn{min-width:44px;min-height:44px;padding:0}
+  .btn.full{width:100%}
+
+  /* Glass Cards */
+  .card{
+    background:var(--jf-card-bg);border:1px solid var(--jf-glass-border);
+    border-radius:var(--jf-radius-md);padding:16px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:var(--jf-shadow);
+  }
+  @supports not ((backdrop-filter:blur(14px)) or (-webkit-backdrop-filter:blur(14px))){
+    .card,.bottom-nav,.sheet{background:var(--jf-card-solid)}
+  }
+  .list{display:grid;gap:12px}
+  .grid-feed{display:grid;gap:12px;grid-template-columns:1fr}
+  .grid-two{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:768px){
+    .grid-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .grid-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  }
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .between{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+
+  /* Home Hero & Quick Tiles */
+  .hero-card{display:grid;gap:12px;border-radius:var(--jf-radius-xl)}
+  .hero-banner-wrap{border-radius:var(--jf-radius-md);overflow:hidden;border:1px solid var(--jf-glass-border);aspect-ratio:16/9;background:#021A6E}
+  .hero-banner-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .pillar-line{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--jf-cyan-300)}
+  :root[data-theme="light"] .pillar-line{color:var(--jf-accent)}
+  .pillar-line .sep{color:var(--jf-text-muted)}
+
+  .tiles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media(max-width:440px){.tiles-grid{grid-template-columns:1fr}}
+  .tile-btn{
+    min-height:72px;padding:12px;border-radius:var(--jf-radius-md);text-align:left;
+    background:var(--jf-card-bg);border:1px solid var(--jf-glass-border);color:var(--jf-text);
+    display:flex;align-items:center;gap:10px;cursor:pointer;font-family:var(--jf-font);
+    transition:border-color .16s,transform .14s;
+  }
+  .tile-btn:hover{border-color:var(--jf-border-strong)}
+  .tile-ico{width:38px;height:38px;border-radius:12px;background:var(--jf-accent-tint);color:var(--jf-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .tile-title{font-size:14px;font-weight:700;line-height:1.25}
+
+  /* ConstellationPath SVG */
+  .const-h{display:grid;gap:6px}
+  .const-h-svg{width:100%;height:38px;display:block;overflow:visible}
+  .const-h-labels{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;text-align:center;font-size:11px;color:var(--jf-text-muted)}
+  .const-h-labels .done{color:var(--jf-success);font-weight:600}
+  .const-h-labels .current{color:var(--jf-accent);font-weight:700}
+  .const-v{display:grid;gap:2px}
+  .const-v-row{display:flex;gap:10px;align-items:flex-start}
+  .const-v-svg{flex-shrink:0;display:block}
+  .const-v-body{padding-top:4px;min-width:0}
+  .const-v-title{font-size:14px;font-weight:600}
+  .const-v-row.is-future .const-v-title{opacity:.55}
+
+  /* Search & Interactive Filter Chips */
+  .search-wrap{position:relative;display:flex;align-items:center}
+  .search-ico{position:absolute;left:14px;color:var(--jf-text-muted);pointer-events:none;display:flex}
+  .input,.textarea,.select{
+    width:100%;min-height:44px;padding:10px 14px;border-radius:var(--jf-radius-sm);
+    border:1px solid var(--jf-glass-border);background:var(--jf-surface);color:var(--jf-text);
+    font:15px var(--jf-font);transition:border-color .15s;
+  }
+  .search-wrap .input{padding-left:40px;border-radius:var(--jf-radius-pill)}
+  .input::placeholder,.textarea::placeholder{color:var(--jf-text-muted)}
+  .input:focus,.textarea:focus,.select:focus{outline:2px solid var(--jf-cyan-300);outline-offset:1px;border-color:var(--jf-accent)}
+  .textarea{min-height:96px;resize:vertical}
+
+  .filter-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;flex-wrap:nowrap}
+  .filter-scroll::-webkit-scrollbar{display:none}
+  @media (min-resolution:1.25dppx){.filter-scroll{flex-wrap:wrap}}
+  .chip-btn{
+    min-height:44px;padding:0 14px;border:1px solid var(--jf-glass-border);border-radius:var(--jf-radius-pill);
+    background:var(--jf-glass-bg);color:var(--jf-text-dim);font:600 13px var(--jf-font);
+    cursor:pointer;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;
+  }
+  .chip-btn[aria-pressed="true"],.chip-btn.is-active{
+    background:var(--jf-accent-tint);color:var(--jf-accent);border-color:var(--jf-border-strong);
+  }
+
+  /* Order & Deal Card */
+  .order-card{
+    background:var(--jf-card-bg);border:1px solid var(--jf-glass-border);
+    border-radius:var(--jf-radius-md);padding:16px;display:flex;flex-direction:column;gap:10px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  .order-kicker{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--jf-text-dim);flex-wrap:wrap}
+  .order-kicker .sep{color:var(--jf-text-muted)}
+  .order-kicker .verified{color:var(--jf-success);font-weight:700}
+  .order-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .order-title{font-size:17px;font-weight:700;line-height:1.3;color:var(--jf-text);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .order-budget{font-size:15px;font-weight:800;color:var(--jf-cyan-300);white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0}
+  :root[data-theme="light"] .order-budget{color:var(--jf-accent)}
+  .order-desc{font-size:14px;line-height:1.45;color:var(--jf-text-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .order-why{font-size:12px;color:var(--jf-text-muted)}
+  .order-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--jf-glass-border);margin-top:auto;flex-wrap:wrap}
+  .order-stats{font-size:12px;color:var(--jf-text-dim);font-variant-numeric:tabular-nums}
+
+  /* Semantic Status Badge (color + SVG icon + text) */
+  .status-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:var(--jf-radius-pill);font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+  .status-tag.info{background:var(--jf-accent-tint);color:var(--jf-accent);border-color:rgba(23,190,255,.32)}
+  .status-tag.ok{background:var(--jf-success-tint);color:var(--jf-success);border-color:rgba(34,211,160,.36)}
+  .status-tag.warn{background:var(--jf-warning-tint);color:var(--jf-warning);border-color:rgba(255,176,32,.36)}
+  .status-tag.danger{background:var(--jf-danger-tint);color:var(--jf-danger);border-color:rgba(255,92,122,.36)}
+
+  .notice-box{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--jf-radius-sm);border:1px solid var(--jf-glass-border);background:var(--jf-surface);font-size:13px;line-height:1.45;color:var(--jf-text-dim)}
+  .notice-box.warn{border-color:rgba(255,176,32,.4);background:var(--jf-warning-tint);color:var(--jf-text)}
+  .notice-box.ok{border-color:rgba(34,211,160,.38);background:var(--jf-success-tint);color:var(--jf-text)}
+
+  /* Bottom Navigation (Glass, 4 Tabs: Главная · Заказы · Сделки · Профиль) */
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:var(--jf-nav-bg);border-top:1px solid var(--jf-glass-border);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    padding:4px 8px calc(var(--jf-safe-bottom) + 4px);
+  }
+  .nav-grid{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .nav-tab{
+    min-height:50px;border:0;background:transparent;color:var(--jf-text-muted);
+    font:700 11px var(--jf-font);display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;cursor:pointer;border-radius:12px;position:relative;padding:4px 2px;
+  }
+  .nav-tab svg{width:20px;height:20px}
+  .nav-tab[aria-selected="true"]{color:var(--jf-accent)}
+  .nav-tab[aria-selected="true"]::after{content:"";position:absolute;top:0;left:28%;right:28%;height:2.5px;border-radius:2px;background:var(--jf-accent)}
+  .nav-badge{position:absolute;top:4px;right:calc(50% - 18px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--jf-accent);color:var(--jf-accent-ink);font:800 10px/16px var(--jf-font);text-align:center;font-variant-numeric:tabular-nums}
+
+  /* Bottom Sheet (jf-sheet) */
   .sheet-wrap{position:fixed;inset:0;display:none;align-items:flex-end;z-index:30}
   .sheet-wrap.on{display:flex}
-  .backdrop{position:absolute;inset:0;background:rgba(0,10,40,.65)}
-  .sheet{position:relative;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;margin:0 auto;padding:18px 16px calc(var(--jf-safe-bottom) + 20px);background:var(--jf-bg);border-radius:var(--jf-radius-lg) var(--jf-radius-lg) 0 0;border:1px solid var(--jf-glass-border)}
-  .warn-box{padding:10px 12px;border-radius:14px;border-left:4px solid var(--jf-warning);background:rgba(255,176,32,.08);font-size:13px}
-  .bottom-nav{position:fixed;left:0;right:0;bottom:0;padding:8px 14px calc(var(--jf-safe-bottom) + 8px);background:var(--jf-bg);border-top:1px solid var(--jf-glass-border);z-index:20}
-  .bottom-nav>div{max-width:560px;margin:0 auto}
-  .msg-bubble{padding:10px 12px;border-radius:14px;background:var(--jf-surface);font-size:14px}
-  .msg-bubble.sys{border-left:3px solid var(--jf-cyan-400);font-size:12px;color:var(--jf-text-dim)}
+  .backdrop{position:absolute;inset:0;background:rgba(2,10,48,.74);backdrop-filter:blur(4px)}
+  .sheet{
+    position:relative;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;margin:0 auto;
+    padding:10px 18px calc(var(--jf-safe-bottom) + 22px);
+    background:var(--jf-sheet-bg);border-radius:28px 28px 0 0;border:1px solid var(--jf-glass-border);
+    box-shadow:var(--jf-shadow);touch-action:pan-y;
+  }
+  .sheet-handle{width:42px;height:4px;border-radius:4px;background:var(--jf-glass-border);margin:2px auto 12px}
+  .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .detail-cell{padding:10px 12px;border-radius:var(--jf-radius-sm);background:var(--jf-surface);border:1px solid var(--jf-glass-border)}
+  .detail-cell .k{font-size:12px;color:var(--jf-text-muted)}
+  .detail-cell .v{font-size:14px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+
+  .msg-bubble{padding:10px 12px;border-radius:14px;background:var(--jf-surface);border:1px solid var(--jf-glass-border);font-size:14px;line-height:1.45}
+  .msg-bubble.mine{background:var(--jf-accent-tint);border-color:var(--jf-border-strong)}
+  .msg-bubble.sys{background:transparent;border:1px dashed var(--jf-glass-border);font-size:12px;color:var(--jf-text-dim)}
+  .check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--jf-surface);font-size:13px}
+  .empty-card{text-align:center;padding:28px 16px;display:grid;gap:10px;justify-items:center}
+  .prof-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--jf-glass-border)}
+  .avatar-box{width:48px;height:48px;border-radius:14px;background:var(--jf-accent-tint);color:var(--jf-accent);border:1px solid var(--jf-border-strong);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0}
+  .field-lbl{display:block;font-size:12px;font-weight:700;color:var(--jf-text-dim);margin:8px 0 4px}
+  .jf-progress-dots{font-size:12px;font-weight:700;color:var(--jf-cyan-300);letter-spacing:.02em}
+  :root[data-theme="light"] .jf-progress-dots{color:var(--jf-accent)}
+
+  .jf-toast{
+    position:fixed;left:50%;bottom:calc(var(--jf-safe-bottom) + 74px);transform:translate(-50%,14px);
+    z-index:40;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+    background:var(--jf-sheet-bg);border:1px solid var(--jf-glass-border);color:var(--jf-text);
+    font-size:13px;font-weight:600;box-shadow:var(--jf-shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  }
+  .jf-toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
+<div class="jf-stars" aria-hidden="true"></div>
 <main>
   <header class="head jf-fade-up">
     <div class="head-left">
-      <img src="brand/logo-square.static.svg" alt="JobFinder" width="46" height="46">
-      <div><h1>JobFinder</h1><div class="dim" id="who">Загрузка…</div></div>
+      <img class="head-logo" src="brand/logo-square.static.svg" alt="JobFinder" width="38" height="38">
+      <div class="wordmark">Job<span class="finder">Finder</span></div>
     </div>
-    <div class="row">
-      <button class="btn sm alt jf-press" id="btn-lang">RU</button>
-      <button class="btn sm jf-press" id="btn-new-req">+ Запрос</button>
+    <div class="head-actions">
+      <button class="btn sm alt jf-press" id="btn-lang" aria-label="Язык">RU</button>
+      <button class="btn sm jf-press" id="btn-new-req">+ Разместить</button>
     </div>
   </header>
 
-  <div id="offline-banner" class="warn-box hidden" data-jf-critical>Нет сети — черновики сохраняются локально.</div>
+  <div id="offline-banner" class="notice-box warn hidden" data-jf-critical role="status" aria-live="polite">
+    Нет подключения к сети — черновики сохраняются локально.
+  </div>
 
-  <!-- Onboarding banner if first run -->
-  <section id="onboarding-card" class="card jf-fade-up hidden">
-    <img src="brand/hero-find-job.static.svg" alt="Onboarding" style="width:100%;border-radius:16px;margin-bottom:10px">
-    <h2 id="onb-title">Добро пожаловать в JobFinder!</h2>
-    <p class="dim" id="onb-desc">Выбери до 3 направлений, чтобы лента сразу показывала подходящие запросы.</p>
-    <div class="row" id="onb-cats" style="margin-bottom:10px"></div>
-    <button class="btn jf-press" id="onb-save">Начать</button>
-  </section>
+  <!-- 3-Screen Skippable Onboarding + 3 Interests -->
+  <section id="onboarding-card" class="card jf-fade-up hidden"></section>
 
-  <!-- TAB 1: Requests Board -->
-  <section id="view-board" class="list">
-    <div class="card">
-      <div class="row" style="margin-bottom:8px">
-        <input class="input" id="search-input" placeholder="Поиск: дизайн, dizayn, бот, перевод…" aria-label="Поиск запросов">
+  <!-- TAB 1: Главная -->
+  <section id="view-home" class="list">
+    <div class="card hero-card">
+      <div class="hero-banner-wrap">
+        <img id="home-banner" src="brand/banner-wide-ru.static.svg" alt="JobFinder — Найди работу. Начни карьеру.">
       </div>
-      <div class="row" id="cat-filters"></div>
+      <div>
+        <h1 id="home-slogan">Найди работу. Начни карьеру.</h1>
+        <p class="dim" id="home-essence" style="margin-top:6px">Биржа небольших заказов и сделок в Telegram с модерацией и проверкой предложений.</p>
+      </div>
+      <div class="pillar-line" id="home-chips">
+        <span>Быстро</span><span class="sep" aria-hidden="true">·</span>
+        <span>Надёжно</span><span class="sep" aria-hidden="true">·</span>
+        <span>Перспективно</span>
+      </div>
+      <div class="notice-box" id="home-beta-status">
+        Сейчас — закрытая бета для 18+. Подростковые функции включаются по ступеням, по мере готовности.
+      </div>
+      <div>
+        <div class="muted" id="lbl-home-progress" style="margin-bottom:4px">Твой маршрут профиля</div>
+        <div id="home-constellation"></div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input class="input" id="home-search-input" placeholder="Поиск задач: бот, дизайн, перевод, SMM…" aria-label="Поиск по заказам">
+      </div>
     </div>
-    <div id="board-list" class="list jf-stagger"></div>
+
+    <div class="tiles-grid">
+      <button class="tile-btn jf-press" id="tile-board">
+        <span class="tile-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
+        <span><span class="tile-title" id="lbl-tile-board">Заказы</span><br><span class="muted" id="lbl-tile-board-sub">Лента задач</span></span>
+      </button>
+      <button class="tile-btn jf-press" id="tile-check">
+        <span class="tile-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
+        <span><span class="tile-title" id="lbl-tile-check">Проверь предложение</span><br><span class="muted" id="lbl-tile-check-sub">Оценка рисков</span></span>
+      </button>
+      <button class="tile-btn jf-press" id="tile-support">
+        <span class="tile-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span><span class="tile-title" id="lbl-tile-support">Поддержка</span><br><span class="muted" id="lbl-tile-support-sub">Помощь и жалоба</span></span>
+      </button>
+    </div>
+
+    <div class="row hidden" id="home-l1-row">
+      <button class="btn sm alt jf-press hidden" id="btn-open-path">Карта заработка</button>
+      <button class="btn sm alt jf-press hidden" id="btn-open-parent">Для родителей</button>
+    </div>
+
+    <div class="between" style="align-items:center;margin-top:4px">
+      <h2 style="margin:0" id="lbl-home-fresh">Свежие заказы</h2>
+      <button class="btn sm ghost jf-press" id="btn-home-all">Все заказы</button>
+    </div>
+    <div id="home-fresh-list" class="grid-feed jf-stagger"></div>
   </section>
 
-  <!-- TAB 2: Deals & Safe Chat -->
+  <!-- TAB 2: Заказы -->
+  <section id="view-board" class="list hidden">
+    <div class="card list" style="gap:10px">
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input class="input" id="search-input" placeholder="Поиск задач: бот, дизайн, перевод, SMM…" aria-label="Поиск заказов">
+      </div>
+      <div class="filter-scroll" id="board-scope">
+        <button class="chip-btn" data-scope="all" aria-pressed="true">Все</button>
+        <button class="chip-btn" data-scope="official" aria-pressed="false">Проверенные заказчики</button>
+        <button class="chip-btn" data-scope="ru" aria-pressed="false">RU</button>
+        <button class="chip-btn" data-scope="uz" aria-pressed="false">UZ</button>
+        <button class="chip-btn" data-scope="saved" aria-pressed="false">Избранное</button>
+      </div>
+      <div class="filter-scroll" id="cat-filters"></div>
+    </div>
+
+    <div id="board-list" class="grid-feed jf-stagger"></div>
+  </section>
+
+  <!-- TAB 3: Сделки -->
   <section id="view-deals" class="list hidden">
-    <div id="deals-list" class="list"></div>
+    <div class="between" style="align-items:center;flex-wrap:wrap">
+      <h1 style="margin:0;font-size:22px" id="lbl-deals-head">Сделки</h1>
+      <div class="filter-scroll" id="deal-filters">
+        <button class="chip-btn" data-df="all" aria-pressed="true">Все</button>
+        <button class="chip-btn" data-df="active" aria-pressed="false">В работе</button>
+        <button class="chip-btn" data-df="submitted" aria-pressed="false">Приёмка</button>
+        <button class="chip-btn" data-df="completed" aria-pressed="false">Завершены</button>
+      </div>
+    </div>
+    <div id="deals-list" class="grid-feed"></div>
   </section>
 
-  <!-- TAB 3: Earn Path, Quests, Academy, Offer Scanner -->
-  <section id="view-learn" class="list hidden">
-    <div class="card">
-      <h2 id="lbl-earn-path">Карта пути (5 шагов)</h2>
-      <div class="jf-bar" style="margin:8px 0"><i id="earn-bar" style="--p:0.2"></i></div>
-      <div class="row" id="earn-steps"></div>
-    </div>
-
-    <div class="card" data-jf-critical>
-      <h2 id="lbl-scanner">Проверь предложение (Offer Scanner)</h2>
-      <textarea class="textarea" id="scanner-input" placeholder="Вставь подозрительный текст или ссылку…"></textarea>
-      <div class="row" style="margin-top:8px">
-        <button class="btn jf-press" id="btn-scan">Проверить текст</button>
+  <!-- SUB-SCREEN: Проверь предложение + Калькулятор -->
+  <section id="view-check" class="list hidden">
+    <div class="card list" data-jf-critical>
+      <h1 style="font-size:22px" id="lbl-check-title">Проверь предложение</h1>
+      <p class="dim" id="lbl-check-desc">Вставь текст вакансии, переписки или ссылку — проверим признаки предоплаты, AnyDesk и увода из платформы.</p>
+      <textarea class="textarea" id="scanner-input" maxlength="2000" placeholder="Вставь сообщение от заказчика или текст вакансии…"></textarea>
+      <div class="row">
+        <button class="btn jf-press" id="btn-scan">Проверить</button>
+        <button class="btn alt jf-press" id="btn-check-to-support">Пожаловаться</button>
       </div>
-      <div id="scanner-result" class="dim" style="margin-top:8px"></div>
+      <div id="scanner-result" class="list" aria-live="polite"></div>
+      <p class="muted" id="lbl-check-disclaimer">Это подсказка, а не гарантия.</p>
     </div>
 
-    <div class="card">
+    <div class="card list">
+      <h2 id="lbl-calc">Ориентир бюджета</h2>
+      <p class="dim">Справочная вилка по рынку Узбекистана в UZS с учётом объёма часов.</p>
+      <div class="grid-two" style="grid-template-columns:1fr 110px">
+        <select class="select" id="calc-cat" aria-label="Категория"></select>
+        <input class="input num" id="calc-hours" type="number" min="1" max="200" value="6" inputmode="numeric" aria-label="Часы">
+      </div>
+      <div class="row"><button class="btn alt jf-press" id="btn-calc">Рассчитать</button></div>
+      <div id="calc-result" class="dim" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SUB-SCREEN: Поддержка -->
+  <section id="view-support" class="list hidden" data-jf-critical>
+    <div class="card list">
+      <h1 style="font-size:22px" id="lbl-support">Поддержка</h1>
+      <p class="dim" id="lbl-support-desc">Поможем разобраться с заказами, сделками и проверкой предложений.</p>
+      <div class="notice-box warn" id="lbl-support-warn">Не присылай пароли, коды из SMS, фото документов и данные карты.</div>
+      <div class="row">
+        <a class="btn jf-press" id="btn-support-tg" href="https://t.me/M1ZERExTG" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+        <a class="btn alt jf-press" id="btn-support-email" href="mailto:jobfinderofficialbot@gmail.com">Написать на почту</a>
+      </div>
+    </div>
+
+    <div class="card list">
+      <h2 id="lbl-report-title">Сообщить об опасном предложении</h2>
+      <label class="field-lbl" for="sup-kind">Тип проблемы</label>
+      <select class="select" id="sup-kind">
+        <option value="prepayment">Требование предоплаты или залога</option>
+        <option value="remote_access">Запрос удалённого доступа (AnyDesk / TeamViewer)</option>
+        <option value="off_platform">Перевод в сторонний мессенджер</option>
+        <option value="other">Другое нарушение</option>
+      </select>
+      <label class="field-lbl" for="sup-desc">Описание (до 500 символов)</label>
+      <textarea class="textarea" id="sup-desc" maxlength="500" placeholder="Кратко опиши ситуацию (данные никуда на сервер не отправляются)…"></textarea>
+      <div class="between" style="align-items:center">
+        <span class="muted num" id="sup-counter">0 / 500</span>
+        <button class="btn danger jf-press" id="btn-report-danger">Подготовить сообщение</button>
+      </div>
+      <div id="sup-output" class="list" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SUB-SCREEN: Модерация и Регламент сделок (публичные правила RU/UZ) -->
+  <section id="view-rules" class="list hidden">
+    <div class="card list" id="rules-content"></div>
+  </section>
+
+  <!-- GATED L1+ SCREEN: Карта заработка (hidden unless feature_flags.teen_mode_learning) -->
+  <section id="view-path" class="list hidden">
+    <div class="card list">
+      <div class="between" style="align-items:center">
+        <h1 style="font-size:22px" id="lbl-earn-path">Карта заработка</h1>
+        <span class="jf-progress-dots" id="path-step-badge">Шаг 1 из 5</span>
+      </div>
+      <div id="path-constellation"></div>
+    </div>
+    <div class="card list">
       <h2 id="lbl-quests">Первый результат за 7 дней</h2>
       <div id="quests-list" class="list"></div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2 id="lbl-academy">JobFinder Academy</h2>
-      <div id="academy-list" class="list"></div>
+  <!-- GATED L1+ SCREEN: Для родителей (hidden unless feature_flags.guardian_panel) -->
+  <section id="view-parent" class="list hidden">
+    <div class="card list">
+      <h1 style="font-size:22px" id="lbl-parent-title">Для родителей</h1>
+      <p class="dim">Родительская панель работает в режиме «только чтение»: вы можете видеть статусы и настройки тихих часов, а также при необходимости поставить аккаунт на паузу.</p>
+      <button class="btn alt jf-press" id="btn-guard-code">Сформировать код приглашения</button>
+      <p class="dim" id="guard-code-out"></p>
     </div>
   </section>
 
-  <!-- TAB 4: Profile & Settings -->
+  <!-- TAB 4: Профиль -->
   <section id="view-profile" class="list hidden">
-    <div class="card">
-      <h2 id="prof-name">Профиль</h2>
-      <div class="row" style="margin-bottom:10px">
-        <span class="chip" id="prof-xp">0 XP</span>
-        <span class="chip ok" id="prof-trust">L0</span>
+    <div class="card list">
+      <div class="prof-head">
+        <div class="avatar-box" id="prof-avatar">JF</div>
+        <div style="min-width:0;flex:1">
+          <h2 id="prof-name" style="margin:0 0 4px">Профиль</h2>
+          <div class="order-kicker">
+            <span id="prof-trust" class="verified">L0</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="prof-role-lbl">Исполнитель</span>
+          </div>
+        </div>
       </div>
-      <label class="dim" for="prof-skills">Навыки (через запятую)</label>
-      <input class="input" id="prof-skills" placeholder="design, python, video">
-      <label class="dim" for="prof-bio" style="display:block;margin-top:8px">О себе / учебный кейс</label>
-      <textarea class="textarea" id="prof-bio"></textarea>
-      <div class="row" style="margin-top:10px">
+
+      <label class="field-lbl" for="prof-role">Роль в бете 18+</label>
+      <div class="row" id="prof-role">
+        <button class="chip-btn" data-role="worker" aria-pressed="true">Исполнитель</button>
+        <button class="chip-btn" data-role="employer" aria-pressed="false">Заказчик</button>
+      </div>
+
+      <label class="field-lbl" for="prof-skills">Навыки (через запятую)</label>
+      <input class="input" id="prof-skills" placeholder="telegram-bots, figma, перевод, smm">
+
+      <label class="field-lbl" for="prof-bio">О себе и опыте</label>
+      <textarea class="textarea" id="prof-bio" placeholder="Коротко опиши опыт и формат работы…"></textarea>
+
+      <div class="row">
         <button class="btn jf-press" id="btn-save-profile">Сохранить профиль</button>
-        <button class="btn alt jf-press" id="btn-study-pause">Пауза (учёба/отдых)</button>
+        <button class="btn alt jf-press" id="btn-study-pause">Пауза</button>
+      </div>
+      <p class="dim" id="prof-action-msg" aria-live="polite"></p>
+    </div>
+
+    <div class="grid-two">
+      <div class="card list">
+        <h2 id="lbl-theme">Тема оформления</h2>
+        <div class="row" id="theme-group">
+          <button class="chip-btn" data-theme-pref="auto">Авто</button>
+          <button class="chip-btn" data-theme-pref="dark">Тёмная</button>
+          <button class="chip-btn" data-theme-pref="light">Светлая</button>
+        </div>
+      </div>
+
+      <div class="card list">
+        <h2 id="lbl-motion">Анимация и лёгкий режим</h2>
+        <div class="row">
+          <button class="chip-btn" data-m="auto">Авто</button>
+          <button class="chip-btn" data-m="full">Полная</button>
+          <button class="chip-btn" data-m="lite">Лёгкая</button>
+          <button class="chip-btn" data-m="off">Выкл</button>
+        </div>
+        <p class="muted" id="mode-info"></p>
       </div>
     </div>
 
-    <div class="card">
-      <h2 id="lbl-motion">Режим анимаций</h2>
+    <div class="card list" id="minor-settings-card">
+      <h2 id="lbl-digest">Уведомления и правила</h2>
       <div class="row">
-        <button class="btn sm alt jf-press" data-m="auto">Авто</button>
-        <button class="btn sm alt jf-press" data-m="full">Полный</button>
-        <button class="btn sm alt jf-press" data-m="lite">Лёгкий</button>
-        <button class="btn sm alt jf-press" data-m="off">Выкл</button>
+        <button class="chip-btn" data-digest="daily" aria-pressed="true">Дайджест 1 раз/день</button>
+        <button class="chip-btn" data-digest="off" aria-pressed="false">Выкл</button>
       </div>
-      <p class="dim" id="mode-info" style="margin:8px 0 0"></p>
-    </div>
-
-    <div class="card">
-      <h2 id="lbl-guardian">Родитель / опекун и данные</h2>
-      <div class="row">
-        <button class="btn sm alt jf-press" id="btn-guard-code">Создать код опекуна</button>
-        <button class="btn sm alt jf-press" id="btn-export-data">Экспорт JSON</button>
+      <div class="row hidden" id="l1-study-row">
+        <span class="dim">Учёба прежде всего: тихие часы 22:00–08:00 (для L1+ включено по умолчанию).</span>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <button class="btn sm alt jf-press" id="btn-open-rules">Модерация и регламент</button>
+        <button class="btn sm alt jf-press" id="btn-prof-support">Поддержка</button>
+        <button class="btn sm alt jf-press" id="btn-export-data">Экспорт (JSON)</button>
         <button class="btn sm danger jf-press" id="btn-delete-me">Удалить профиль</button>
       </div>
-      <p class="dim" id="prof-action-msg" style="margin:8px 0 0"></p>
     </div>
   </section>
 </main>
 
 <nav class="bottom-nav" aria-label="Основная навигация">
-  <div class="jf-tabs tabs" id="tabs" style="--n:4;--i:0" role="tablist">
-    <span class="jf-tabs-pill"></span>
-    <button class="tab" role="tab" data-tab="board" aria-selected="true">Запросы</button>
-    <button class="tab" role="tab" data-tab="deals" aria-selected="false">Сделки</button>
-    <button class="tab" role="tab" data-tab="learn" aria-selected="false">Квесты</button>
-    <button class="tab" role="tab" data-tab="profile" aria-selected="false">Профиль</button>
+  <div class="nav-grid" id="tabs" role="tablist">
+    <button class="nav-tab" role="tab" data-tab="home" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      <span class="nav-lbl">Главная</span>
+    </button>
+    <button class="nav-tab" role="tab" data-tab="board" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+      <span class="nav-lbl">Заказы</span>
+    </button>
+    <button class="nav-tab" role="tab" data-tab="deals" aria-selected="false">
+      <span class="nav-badge hidden" id="deals-badge">0</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span class="nav-lbl">Сделки</span>
+    </button>
+    <button class="nav-tab" role="tab" data-tab="profile" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span class="nav-lbl">Профиль</span>
+    </button>
   </div>
 </nav>
 
-<!-- Bottom sheet for Request Detail / Create Request / Deal Chat -->
-<div class="sheet-wrap" id="sheet-wrap" role="dialog" aria-modal="true">
+<div class="sheet-wrap" id="sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <div class="backdrop jf-backdrop" id="backdrop"></div>
   <div class="sheet jf-sheet" id="sheet">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px">
-      <h2 id="sheet-title" style="margin:0">Детали</h2>
-      <button class="btn sm alt jf-press" id="close-sheet">✕</button>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="between" style="align-items:center;margin-bottom:12px">
+      <h2 id="sheet-title" style="margin:0;font-size:18px">Детали</h2>
+      <button class="btn sm alt icon-btn jf-press" id="close-sheet" aria-label="Закрыть">✕</button>
     </div>
     <div id="sheet-body" class="list"></div>
   </div>
@@ -178,6 +551,7 @@
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

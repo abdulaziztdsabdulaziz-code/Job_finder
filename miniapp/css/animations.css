@@ -113,8 +113,23 @@ html.jf-js .jf-reveal.is-in{animation:jf-fade-up var(--jf-dur-slow,480ms) var(--
 html.jf-js:root[data-motion="off"] .jf-reveal{opacity:1;transform:none}
 [data-jf-critical] .jf-reveal{opacity:1!important;transform:none!important}
 
+@keyframes jf-const-draw{from{stroke-dashoffset:var(--const-len,260)}to{stroke-dashoffset:0}}
+@keyframes jf-const-pulse{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.55)}}
+.jf-const-line{stroke-dasharray:var(--const-len,260);stroke-dashoffset:var(--const-len,260);animation:jf-const-draw .9s var(--jf-ease-out,ease-out) forwards}
+.jf-const-node-active{transform-box:fill-box;transform-origin:center;animation:jf-const-pulse .9s var(--jf-ease-out,ease-out) 1}
+
+:root[data-motion="lite"] .jf-const-line,
+:root[data-motion="off"] .jf-const-line{animation:none!important;stroke-dashoffset:0!important}
+:root[data-motion="lite"] .jf-const-node-active,
+:root[data-motion="off"] .jf-const-node-active,
+:root[data-motion="lite"] .jf-stars,
+:root[data-motion="off"] .jf-stars{display:none!important;animation:none!important}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html.jf-js .jf-reveal{opacity:1;transform:none}
   .jf-btn[data-state="success"] [data-jf-check] path{stroke-dashoffset:0}
+  .jf-const-line{stroke-dashoffset:0!important}
+  .jf-const-node-active,.jf-stars{display:none!important}
 }
+
