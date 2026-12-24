@@ -263,20 +263,24 @@
   <!-- TAB 1: Главная -->
   <section id="view-home" class="list">
     <div class="card hero-card">
-      <div class="hero-banner-wrap">
-        <img id="home-banner" src="brand/banner-wide-ru.static.svg" alt="JobFinder — Найди работу. Начни карьеру.">
-      </div>
-      <div>
-        <h1 id="home-slogan">Найди работу. Начни карьеру.</h1>
-        <p class="dim" id="home-essence" style="margin-top:6px">Биржа небольших заказов и сделок в Telegram с модерацией и проверкой предложений.</p>
-      </div>
       <div class="pillar-line" id="home-chips">
         <span>Быстро</span><span class="sep" aria-hidden="true">·</span>
         <span>Надёжно</span><span class="sep" aria-hidden="true">·</span>
         <span>Перспективно</span>
       </div>
+      <div>
+        <h1 id="home-slogan">Найди работу. Начни карьеру.</h1>
+        <p class="dim" id="home-essence" style="margin-top:6px">Биржа небольших заказов и сделок в Telegram с модерацией и проверкой предложений.</p>
+      </div>
       <div class="notice-box" id="home-beta-status">
         Сейчас — закрытая бета для 18+. Подростковые функции включаются по ступеням, по мере готовности.
+      </div>
+      <div class="row">
+        <button class="btn jf-press" id="btn-hero-board">Открыть заказы</button>
+        <button class="btn alt jf-press" id="btn-hero-check">Проверь предложение</button>
+      </div>
+      <div class="hero-banner-wrap">
+        <img id="home-banner" src="brand/banner-wide-ru.static.svg" alt="JobFinder — Найди работу. Начни карьеру.">
       </div>
       <div>
         <div class="muted" id="lbl-home-progress" style="margin-bottom:4px">Твой маршрут профиля</div>
@@ -315,6 +319,24 @@
       <button class="btn sm ghost jf-press" id="btn-home-all">Все заказы</button>
     </div>
     <div id="home-fresh-list" class="grid-feed jf-stagger"></div>
+
+    <div style="margin-top:4px">
+      <h2 id="lbl-safety-head" style="margin:0 0 10px">Конкретные меры защиты</h2>
+      <div class="tiles-grid">
+        <div class="card">
+          <h3 id="lbl-safety-1-t">Модерация до публикации</h3>
+          <p class="dim" id="lbl-safety-1-d">Каждый заказ проходит модерацию и автоматическую проверку на риски до публикации.</p>
+        </div>
+        <div class="card">
+          <h3 id="lbl-safety-2-t">Общение внутри платформы</h3>
+          <p class="dim" id="lbl-safety-2-d">Попытки потребовать предоплату, запросить AnyDesk/RDP или увести переписку наружу отмечаются проверкой.</p>
+        </div>
+        <div class="card">
+          <h3 id="lbl-safety-3-t">Фиксация этапов</h3>
+          <p class="dim" id="lbl-safety-3-d">Этапы приёмки фиксируются в сделке; при проблеме сделку можно заморозить для разбора.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 2: Заказы -->
@@ -478,8 +500,8 @@
       <div class="card list">
         <h2 id="lbl-theme">Тема оформления</h2>
         <div class="row" id="theme-group">
-          <button class="chip-btn" data-theme-pref="auto">Авто</button>
           <button class="chip-btn" data-theme-pref="dark">Тёмная</button>
+          <button class="chip-btn" data-theme-pref="auto">Авто</button>
           <button class="chip-btn" data-theme-pref="light">Светлая</button>
         </div>
       </div>
