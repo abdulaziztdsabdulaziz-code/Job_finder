@@ -387,6 +387,8 @@
   $('tile-board').addEventListener('click', function () { navigate('board'); });
   $('tile-check').addEventListener('click', function () { navigate('check'); });
   $('tile-support').addEventListener('click', function () { navigate('support'); });
+  $('btn-hero-board').addEventListener('click', function () { navigate('board'); });
+  $('btn-hero-check').addEventListener('click', function () { navigate('check'); });
   $('btn-home-all').addEventListener('click', function () { navigate('board'); });
   $('btn-open-path').addEventListener('click', function () { navigate('path'); });
   $('btn-open-parent').addEventListener('click', function () { navigate('parent'); });
@@ -407,9 +409,18 @@
       '<span>' + UI.esc(tr('chip.reliable')) + '</span><span class="sep" aria-hidden="true">·</span>' +
       '<span>' + UI.esc(tr('chip.promising')) + '</span>';
 
+    $('btn-hero-board').textContent = tr('home.cta_orders');
+    $('btn-hero-check').textContent = tr('home.cta_check');
     $('lbl-home-progress').textContent = tr('home.progress_title');
     $('lbl-home-fresh').textContent = tr('home.fresh');
     $('btn-home-all').textContent = tr('home.all_orders');
+    $('lbl-safety-head').textContent = tr('home.safety_head');
+    $('lbl-safety-1-t').textContent = tr('home.safety_1_t');
+    $('lbl-safety-1-d').textContent = tr('home.safety_1_d');
+    $('lbl-safety-2-t').textContent = tr('home.safety_2_t');
+    $('lbl-safety-2-d').textContent = tr('home.safety_2_d');
+    $('lbl-safety-3-t').textContent = tr('home.safety_3_t');
+    $('lbl-safety-3-d').textContent = tr('home.safety_3_d');
     $('lbl-tile-board').textContent = tr('home.tile_board');
     $('lbl-tile-board-sub').textContent = tr('home.tile_board_sub');
     $('lbl-tile-check').textContent = tr('home.tile_check');

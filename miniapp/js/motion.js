@@ -26,7 +26,7 @@
   root.classList.add('jf-js');
 
   function applyTheme() {
-    var pref = store('jf.theme') || 'auto';
+    var pref = store('jf.theme') || 'dark';
     var scheme = 'dark';
     if (pref === 'light' || pref === 'dark') {
       scheme = pref;
@@ -47,6 +47,12 @@
       root.style.removeProperty('--tg-theme-bg-color');
       root.style.removeProperty('--tg-theme-text-color');
     }
+
+    if (tg) {
+      var chromeColor = scheme === 'light' ? '#F2F6FF' : '#020F4A';
+      try { if (tg.setHeaderColor) tg.setHeaderColor(chromeColor); } catch (e) {}
+      try { if (tg.setBackgroundColor) tg.setBackgroundColor(chromeColor); } catch (e) {}
+    }
   }
   applyTheme();
 
@@ -59,7 +65,6 @@
 
   if (tg) {
     try { tg.ready(); tg.expand(); } catch (e) {}
-    try { if (tg.setHeaderColor) tg.setHeaderColor('#020F4A'); } catch (e) {}
     try { tg.onEvent('themeChanged', applyTheme); } catch (e) {}
     try { tg.onEvent('viewportChanged', applyViewport); } catch (e) {}
     try { tg.onEvent('deactivated', function () { root.setAttribute('data-jf-paused', ''); }); } catch (e) {}
@@ -131,7 +136,7 @@
     setMotion: function (m) { store('jf.motion', m); applyMode(); },
     getMotion: function () { return store('jf.motion') || 'auto'; },
     setTheme: function (t) { store('jf.theme', t); applyTheme(); },
-    getTheme: function () { return store('jf.theme') || 'auto'; },
+    getTheme: function () { return store('jf.theme') || 'dark'; },
     setHaptics: function (on) { store('jf.haptics', on ? 'on' : 'off'); }
   };
   document.addEventListener('DOMContentLoaded', function () { reveal(); });
